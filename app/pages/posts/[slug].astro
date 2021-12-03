@@ -1,0 +1,26 @@
+---
+import { render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { Article } from "../../components/Article";
+import { CopyButtons } from "../../components/CopyButtons";
+import { publishedEntries, postInfo } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  return (await publishedEntries()).map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const post = postInfo(entry);
+const { Content, headings } = await render(entry);
+const toc = entry.data.toc ? headings.filter((h) => h.depth === 2 || h.depth === 3) : [];
+---
+
+<Layout title={post.title} description={post.summary} toc={toc.length > 0} math={entry.data.math}>
+  <Article post={post} headings={toc}>
+    <Content />
+  </Article>
+  <CopyButtons client:load />
+</Layout>

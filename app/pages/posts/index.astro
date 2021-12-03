@@ -1,0 +1,12 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { PostList } from "../../components/PostCard";
+import { publishedPosts } from "../../lib/posts";
+
+const posts = await publishedPosts();
+---
+
+<Layout title="Posts">
+  <h1 class="page-title">Posts</h1>
+  <PostList posts={posts} />
+</Layout>

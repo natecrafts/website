@@ -1,0 +1,66 @@
+---
+import { Header } from "../components/Header";
+import { Footer } from "../components/Footer";
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/chrome.css";
+import "../styles/components.css";
+import "../styles/pages.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  toc?: boolean;
+  math?: boolean;
+}
+const {
+  title,
+  description = "Personal website and technical notes by Nhat Nguyen, a software engineer focused on developer tooling and platform engineering.",
+  toc,
+  math,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? title + " - Nhat Nguyen" : "Nhat Nguyen"}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="alternate" type="application/rss+xml" href="/index.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <!-- Apply the saved theme before first paint. -->
+    <script is:inline>
+      let theme;
+      try {
+        theme = localStorage.getItem("theme");
+      } catch {}
+      document.documentElement.dataset.theme =
+        theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
+    {math && (
+      <script
+        is:inline
+        async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+      ></script>
+    )}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..700&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap"
+    />
+  </head>
+  <body>
+    <div class:list={["container", { "has-toc": toc }]}>
+      <Header path={Astro.url.pathname} client:load />
+      <main class="content">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

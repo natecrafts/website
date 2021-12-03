@@ -1,0 +1,18 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Content, frontmatter, rawContent } from "../../content/about.md";
+---
+
+<Layout
+  title={frontmatter.title}
+  description={frontmatter.summary ?? rawContent().trim().slice(0, 160)}
+>
+  <h1 class="page-title">{frontmatter.title}</h1>
+  <div class="post-layout">
+    <article class="post">
+      <div class="post-content">
+        <Content />
+      </div>
+    </article>
+  </div>
+</Layout>

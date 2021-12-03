@@ -1,0 +1,12 @@
+---
+import { tagGroups } from "../../../lib/posts";
+
+// Preserve the first-page links from Hugo.
+export async function getStaticPaths() {
+  const tags = (await tagGroups()).map(({ tag }) => "tags/" + tag);
+  return [undefined, "posts", "wip", ...tags].map((section) => ({ params: { section } }));
+}
+
+const { section } = Astro.params;
+return Astro.redirect(section ? "/" + section + "/" : "/");
+---

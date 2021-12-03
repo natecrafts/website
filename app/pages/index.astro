@@ -1,0 +1,14 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Home } from "../components/Home";
+import { Content as Intro } from "../../content/_index.md";
+import { publishedPosts } from "../lib/posts";
+
+const posts = await publishedPosts();
+---
+
+<Layout>
+  <Home posts={posts}>
+    <Intro />
+  </Home>
+</Layout>

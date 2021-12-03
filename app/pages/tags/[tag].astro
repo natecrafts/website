@@ -1,0 +1,20 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { PostList } from "../../components/PostCard";
+import { tagGroups } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  return (await tagGroups()).map(({ tag, posts }) => ({
+    params: { tag },
+    props: { posts },
+  }));
+}
+
+const { tag } = Astro.params;
+const { posts } = Astro.props;
+---
+
+<Layout title={tag[0].toUpperCase() + tag.slice(1)}>
+  <h1 class="page-title">#{tag}</h1>
+  <PostList posts={posts} />
+</Layout>

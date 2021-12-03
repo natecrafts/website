@@ -1,0 +1,12 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { Tags } from "../../components/Tags";
+import { tagGroups } from "../../lib/posts";
+import { frontmatter } from "../../../content/tags/_index.md";
+
+const groups = await tagGroups();
+---
+
+<Layout title={frontmatter.title}>
+  <Tags title={frontmatter.title} groups={groups} />
+</Layout>

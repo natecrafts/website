@@ -1,0 +1,246 @@
+#header {
+  color: var(--color-primary);
+  position: sticky;
+  top: 0.3rem;
+  z-index: 1000;
+  background-color: color-mix(in srgb, var(--color-background) 85%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  /* Create full width background while keeping content constrained */
+  margin-left: -1.6rem;
+  margin-right: -1.6rem;
+  padding-left: 1.6rem;
+  padding-right: 1.6rem;
+
+  @media (min-width: 37.5em) {
+    margin-left: -2rem;
+    margin-right: -2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+#navbar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 100%;
+  padding: 1.6rem 0;
+  border-bottom: 0.1rem solid var(--color-grey);
+  margin: 0 auto;
+
+  #logo-text {
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    transition: opacity 0.15s ease;
+
+    .brand-name {
+      color: var(--color-foreground);
+    }
+
+    .brand-tld {
+      color: var(--color-accent);
+      transition: color 0.15s ease;
+    }
+
+    &:hover {
+      text-decoration: none;
+
+      .brand-tld {
+        color: var(--color-primary);
+      }
+    }
+  }
+
+  #nav {
+    width: 100%;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      margin: 0;
+    }
+
+    .nav-item-toggle {
+      margin-left: auto;
+    }
+  }
+
+  @media (min-width: 37.5em) {
+    flex-direction: row;
+    align-items: center;
+    padding: 1.9rem 0;
+
+    #logo-text {
+      font-size: 2rem;
+    }
+
+    #nav {
+      width: auto;
+
+      ul {
+        justify-content: flex-end;
+        gap: 2.4rem;
+      }
+
+      .nav-item-toggle {
+        margin-left: 0;
+      }
+    }
+  }
+}
+
+.nav-item-link {
+  position: relative;
+  text-decoration: none;
+  color: var(--color-text-muted);
+  font-family: var(--font-primary);
+  font-size: 1.55rem;
+  font-weight: 500;
+  padding: 0.35rem 0;
+  transition: color 0.15s ease;
+
+  @media (min-width: 37.5em) {
+    font-size: 1.65rem;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.2rem;
+    height: 0.2rem;
+    background-color: var(--color-accent);
+    border-radius: 0.1rem;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition:
+      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.15s ease;
+  }
+
+  &:hover {
+    color: var(--color-foreground);
+    text-decoration: none;
+
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+
+  &.active {
+    color: var(--color-foreground);
+    font-weight: 600;
+
+    &::after {
+      background-color: var(--color-primary);
+      transform: scaleX(1);
+    }
+  }
+}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 0.6rem;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+
+  .icon-sun {
+    display: block;
+  }
+
+  .icon-moon {
+    display: none;
+  }
+
+  &:hover {
+    color: var(--color-peach);
+    background-color: var(--color-surface);
+  }
+
+  &:focus-visible {
+    outline: 0.2rem solid var(--color-primary);
+    outline-offset: 0.2rem;
+  }
+}
+
+[data-theme="dark"] .theme-toggle {
+  .icon-sun {
+    display: none;
+  }
+
+  .icon-moon {
+    display: block;
+  }
+
+  &:hover {
+    color: var(--color-accent);
+  }
+}
+
+footer {
+  padding: 2rem 0 3.2rem;
+  border-top: 0.1rem solid var(--color-grey);
+}
+
+#footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+#copyright {
+  color: var(--color-text-muted);
+  font-size: 1.4rem;
+}
+
+#social-links {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.4rem;
+    font-size: 1.85rem;
+    color: var(--color-text-muted);
+    transition:
+      color 0.15s ease,
+      transform 0.15s ease;
+
+    &:hover {
+      color: var(--color-primary);
+      text-decoration: none;
+      transform: translateY(-0.1rem);
+    }
+  }
+}

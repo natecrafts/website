@@ -1,0 +1,17 @@
+# Generated files by hugo
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# React build and dependencies
+/node_modules/
+/build/
+/.react-router/
+
+# Astro output and generated types
+/.astro/
+/dist/
+
+# Local article drafts
+/content/wip/
+/draft

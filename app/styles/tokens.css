@@ -1,0 +1,49 @@
+:root {
+  /* Catppuccin Latte (Light Theme) */
+  --color-background: #eff1f5; /* base */
+  --color-surface: #e6e9ef; /* mantle */
+  --color-foreground: #4c4f69; /* text */
+  --color-text-muted: #6c6f85; /* subtext0 */
+  --color-primary: #1e66f5; /* blue */
+  --color-primary-hover: #209fb5; /* sapphire */
+  --color-accent: #8839ef; /* mauve */
+  --color-teal: #179299; /* teal */
+  --color-peach: #fe640b; /* peach */
+  --color-green: #40a02b; /* green */
+  --color-maroon: #e64553; /* maroon */
+  --color-grey: #ccd0da; /* surface0 */
+  --color-border: #9ca0b0; /* overlay0 */
+
+  /* Accessible foreground mixes for lighter Latte accents */
+  --tag-teal-fg: color-mix(in srgb, var(--color-teal) 82%, var(--color-foreground));
+  --tag-maroon-fg: color-mix(in srgb, var(--color-maroon) 84%, var(--color-foreground));
+  --tag-peach-fg: color-mix(in srgb, var(--color-peach) 72%, var(--color-foreground));
+  --tag-green-fg: color-mix(in srgb, var(--color-green) 80%, var(--color-foreground));
+
+  /* Typography */
+  --font-primary: "Fira Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-weight-bold: 600;
+}
+
+[data-theme="dark"] {
+  /* Catppuccin Frappe (Dark Theme) */
+  --color-background: #303446; /* base */
+  --color-surface: #292c3c; /* mantle */
+  --color-foreground: #c6d0f5; /* text */
+  --color-text-muted: #a5adce; /* subtext0 */
+  --color-primary: #8caaee; /* blue */
+  --color-primary-hover: #babbf1; /* lavender */
+  --color-accent: #ca9ee6; /* mauve */
+  --color-teal: #81c8be; /* teal */
+  --color-peach: #ef9f76; /* peach */
+  --color-green: #a6d189; /* green */
+  --color-maroon: #ea999c; /* maroon */
+  --color-grey: #414559; /* surface0 */
+  --color-border: #737994; /* overlay0 */
+
+  --tag-teal-fg: var(--color-teal);
+  --tag-maroon-fg: var(--color-maroon);
+  --tag-peach-fg: var(--color-peach);
+  --tag-green-fg: var(--color-green);
+}
